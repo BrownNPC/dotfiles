@@ -1,0 +1,66 @@
+
+theme = "ayu_dark"
+[editor]
+true-color = true
+cursorline = false
+color-modes = true
+bufferline="always"
+auto-format = false
+completion-timeout= 50
+
+[keys.insert]
+[keys.normal]
+# Build command runner:
+# 1. paste the command you want to run into the editor
+# eg:
+# cd /home/linus/coding/Raylib-Go-Wasm/examples/messingAround &&  GOOS=js GOARCH=wasm go build  -o ../../index/main.wasm
+# 2. While the command is selected press "'d (double quotes, single quote, d)
+# This copies the command to the register '
+# 3. To run the build command press the sequence "'' (double quotes, single quote, single quote)
+"'" =["paste_before",":pipe bash"]
+
+"="=":fmt"
+esc = ["collapse_selection", "keep_primary_selection"]
+F3= ":lsp-restart"
+
+
+D=["ensure_selections_forward", "extend_to_line_end"]
+tab=":buffer-next"
+S-tab=":buffer-previous"
+
+C-q=":buffer-close"
+
+C-up=[ "delete_selection", "move_visual_line_up", "paste_before"]
+C-down=[ "delete_selection", "move_visual_line_down", "paste_before"]
+C-space=["save_selection"]
+
+"F2"=":config-open"
+"F1"=":config-reload"
+C-left="jump_backward"
+C-right="jump_forward"
+
+[keys.select]
+"C-d" = ["search_selection", "extend_search_next"]
+
+[keys.normal."m"]
+
+[keys.normal.space]
+c="toggle_comments"
+w=":write"
+f = "file_picker_in_current_directory"
+F = "file_picker"
+[editor.cursor-shape]
+insert="bar"
+normal="block"
+select="underline"
+
+[editor.statusline]
+left = ["mode", "spinner", "file-modification-indicator"]
+center=["file-name", "version-control" ]
+right= ["position","position-percentage", "register", "spacer" ]
+mode.normal="NORMAL"
+mode.insert="INSERT"
+mode.select="SELECT"
+
+[editor.file-picker]
+# hidden = false

@@ -1,0 +1,54 @@
+use-grammars = { only = [ "umka"] }
+
+[language-server.wakatime]
+command = "wakatime-ls"
+
+
+
+[[language]]
+name = "go"
+language-servers = ["gopls", "wakatime"]
+
+[[language]]
+name = "markdown"
+language-servers = ["wakatime"]
+[[language]]
+name = "yaml"
+language-servers = ["wakatime"]
+
+
+[[language]]
+name = "c"
+language-servers = ["wakatime","clangd"]
+
+[[language]]
+name = "cmake"
+language-servers = ["wakatime","neocmakelsp"]
+
+[[language]]
+name = "javascript"
+roots = ["deno.json", "deno.jsonc", "package.json"]
+file-types = ["js", "jsx"]
+auto-format = true
+language-servers = ["deno-lsp"]
+
+[[language]]
+name = "typescript"
+roots = ["deno.json", "deno.jsonc", "package.json"]
+file-types = ["ts", "tsx"]
+auto-format = true
+language-servers = ["deno-lsp"]
+
+[language-server.deno-lsp]
+command = "deno"
+args = ["lsp"]
+config.deno.enable = true
+
+[[language]]
+name="umka"
+scope="source.umka"
+file-types=["um"]
+[[grammar]]
+name = "umka"
+source = { git = "https://github.com/thacuber2a03/tree-sitter-umka", rev = "f2588765c45d7f5099d53cf34b46883f31407ff2"}
+
